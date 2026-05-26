@@ -1,0 +1,48 @@
+﻿name: Incident Diagnosis Pipeline
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run full diagnosis pipeline (all 10 scenarios)
+        run: python main.py
+
+      - name: Run benchmark evaluation
+        run: python benchmark/run_benchmark.py
+
+      - name: Upload diagnosis reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnosis-reports
+          path: reports/
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: benchmark/benchmark_results.json
+
+      - name: Commit reports (if changed)
+        run: |
+          git config user.name "MIMO Diagnosis Agent"
+          git config user.email "agent@mimo-diagnosis.local"
+          git add reports/ benchmark/benchmark_results.json
+          git diff --staged --quiet || git commit -m "[auto] Diagnosis pipeline $(date +%Y-%m-%dT%H:%M)"
+          git push || echo "No changes to push"

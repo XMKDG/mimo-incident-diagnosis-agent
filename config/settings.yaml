@@ -1,0 +1,74 @@
+﻿# MIMO Token Agent - Configuration
+project:
+  name: "production-incident-diagnosis-agent"
+  version: "1.0.0"
+
+agents:
+  alert_ingestion:
+    role: "Alert Ingestion Agent"
+    model: "gpt-4o"
+    description: "Parses incoming alerts, classifies severity, and initiates diagnosis workflow"
+  diagnosis_coordinator:
+    role: "Diagnosis Coordinator Agent"
+    model: "gpt-4o"
+    description: "Orchestrates the multi-agent diagnosis pipeline and consolidates findings"
+  log_analyzer:
+    role: "Log Analyzer Agent"
+    model: "gpt-4o"
+    description: "Analyzes application and system logs for anomaly patterns"
+  metrics_analyzer:
+    role: "Metrics Analyzer Agent"
+    model: "gpt-4o"
+    description: "Analyzes time-series metrics for deviations and correlations"
+  trace_analyzer:
+    role: "Trace Analyzer Agent"
+    model: "gpt-4o"
+    description: "Analyzes distributed traces to identify bottleneck services"
+  root_cause_engine:
+    role: "Root Cause Engine Agent"
+    model: "gpt-4o"
+    description: "Synthesizes multi-source evidence into root cause hypotheses"
+  mitigation_executor:
+    role: "Mitigation Executor Agent"
+    model: "gpt-4o"
+    description: "Generates tiered mitigation plans with safety checks"
+  report_generator:
+    role: "Report Generator Agent"
+    model: "gpt-4o"
+    description: "Produces structured post-incident review reports"
+
+safety:
+  levels:
+    L1:
+      name: "Read-only Diagnosis"
+      description: "Analyze but take no action"
+      auto_approved: true
+    L2:
+      name: "Suggested Mitigation"
+      description: "Generate mitigation plan, require human approval"
+      auto_approved: false
+    L3:
+      name: "Auto-mitigation"
+      description: "Execute low-risk reversible actions (rate-limit, circuit-break, restart)"
+      auto_approved: true
+      allowed_actions:
+        - rate_limit
+        - circuit_break
+        - restart_service
+        - rollback_config
+
+token_estimation:
+  alert_parsing: 300000
+  log_analysis: 300000
+  metrics_analysis: 250000
+  trace_analysis: 250000
+  root_cause_reasoning: 500000
+  mitigation_planning: 300000
+  report_generation: 100000
+  total_per_diagnosis: 2000000
+  daily_runs: 5
+  daily_total: 10000000
+
+benchmark:
+  scenarios_count: 10
+  ground_truth_file: "benchmark/ground_truth.yaml"

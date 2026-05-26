@@ -1,0 +1,22 @@
+﻿version: "3.8"
+
+services:
+  diagnosis-agent:
+    build: .
+    container_name: mimo-diagnosis-agent
+    volumes:
+      - ./reports:/app/reports
+      - ./benchmark:/app/benchmark
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python main.py
+
+  benchmark:
+    build: .
+    container_name: mimo-benchmark
+    volumes:
+      - ./reports:/app/reports
+      - ./benchmark:/app/benchmark
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python benchmark/run_benchmark.py

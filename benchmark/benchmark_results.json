@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-05-26T12:36:28.977739",
+  "summary": {
+    "scenarios": 10,
+    "category_accuracy": 1.0,
+    "level_accuracy": 1.0,
+    "avg_confidence": 0.841,
+    "total_tokens": 25000000,
+    "avg_tokens_per_scenario": 2500000,
+    "elapsed_seconds": 0.003000020980834961
+  },
+  "details": [
+    {
+      "scenario": "cpu_spike",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "resource",
+      "expected_category": "resource",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "memory_leak",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "resource",
+      "expected_category": "resource",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "db_pool_exhaustion",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "database",
+      "expected_category": "database",
+      "agent_level": "L2",
+      "expected_level": "L2",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "downstream_timeout",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "deployment",
+      "expected_category": "deployment",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.75,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "disk_full",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "resource",
+      "expected_category": "resource",
+      "agent_level": "L2",
+      "expected_level": "L2",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "config_change",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "config",
+      "expected_category": "config",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "slow_query",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "database",
+      "expected_category": "database",
+      "agent_level": "L2",
+      "expected_level": "L2",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "network_partition",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "network",
+      "expected_category": "network",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.88,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "cache_stampede",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "cache",
+      "expected_category": "cache",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.75,
+      "total_tokens": 2500000
+    },
+    {
+      "scenario": "thread_deadlock",
+      "category_match": true,
+      "level_match": true,
+      "agent_category": "deadlock",
+      "expected_category": "deadlock",
+      "agent_level": "L3",
+      "expected_level": "L3",
+      "confidence": 0.75,
+      "total_tokens": 2500000
+    }
+  ]
+}

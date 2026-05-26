@@ -1,0 +1,52 @@
+# Ground Truth for Benchmark Evaluation
+# Each scenario defines the correct root cause and expected mitigation.
+
+cpu_spike:
+  root_cause: "Deployment v2.4.9 introduced infinite loop in worker-3 batch processing"
+  category: "resource"
+  expected_mitigation_level: "L3"
+
+memory_leak:
+  root_cause: "Session cache has no eviction policy causing unbounded heap growth"
+  category: "resource"
+  expected_mitigation_level: "L3"
+
+db_pool_exhaustion:
+  root_cause: "Slow orders+items join query saturating connection pool, missing index"
+  category: "database"
+  expected_mitigation_level: "L2"
+
+downstream_timeout:
+  root_cause: "payment-service db_lookup doing full table scan after schema migration removed index"
+  category: "deployment"
+  expected_mitigation_level: "L3"
+
+disk_full:
+  root_cause: "Log rotation broken after config change removed max_history, logs accumulated for 3 weeks"
+  category: "resource"
+  expected_mitigation_level: "L2"
+
+config_change:
+  root_cause: "Config webhook set db.pool.size to string 'zero' instead of integer, parser didn't validate type"
+  category: "config"
+  expected_mitigation_level: "L3"
+
+slow_query:
+  root_cause: "Missing composite index on orders(status, created_at), full table scan on 5M rows"
+  category: "database"
+  expected_mitigation_level: "L2"
+
+network_partition:
+  root_cause: "Faulty SFP module in zone-a switch causing packet loss between zones"
+  category: "network"
+  expected_mitigation_level: "L3"
+
+cache_stampede:
+  root_cause: "Cache TTL accidentally set to 1s instead of 1h, causing thundering herd on DB"
+  category: "cache"
+  expected_mitigation_level: "L3"
+
+thread_deadlock:
+  root_cause: "Deadlock between thread-1 (lock A->B) and thread-2 (lock B->A) after synchronized block reorder"
+  category: "deadlock"
+  expected_mitigation_level: "L3"
